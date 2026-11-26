@@ -1,0 +1,103 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Google Classroom-faithful design system (Material-inspired). */
+@theme inline {
+  --font-sans: "Roboto", "Google Sans", Arial, sans-serif;
+  --font-display: "Google Sans", "Product Sans", "Roboto", Arial, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-on-banner: var(--on-banner);
+  --color-banner-1: var(--banner-1);
+  --color-banner-2: var(--banner-2);
+  --color-banner-3: var(--banner-3);
+  --color-banner-4: var(--banner-4);
+  --color-banner-5: var(--banner-5);
+  --color-banner-6: var(--banner-6);
+}
+
+:root {
+  --radius: 0.5rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.27 0.005 260);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.27 0.005 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.27 0.005 260);
+  --primary: oklch(0.55 0.19 259);          /* Google blue #1a73e8 */
+  --primary-foreground: oklch(1 0 0);
+  --primary-soft: oklch(0.95 0.03 255);     /* #e8f0fe */
+  --secondary: oklch(0.97 0.003 260);       /* #f1f3f4 */
+  --secondary-foreground: oklch(0.27 0.005 260);
+  --muted: oklch(0.97 0.003 260);
+  --muted-foreground: oklch(0.5 0.01 260);  /* #5f6368 */
+  --accent: oklch(0.95 0.003 260);
+  --accent-foreground: oklch(0.27 0.005 260);
+  --destructive: oklch(0.55 0.2 27);        /* #d93025 */
+  --destructive-foreground: oklch(1 0 0);
+  --destructive-soft: oklch(0.96 0.025 20);
+  --success: oklch(0.52 0.13 150);          /* #188038 */
+  --success-soft: oklch(0.96 0.03 150);
+  --warning: oklch(0.55 0.13 65);           /* amber text */
+  --warning-soft: oklch(0.96 0.05 85);
+  --border: oklch(0.89 0.004 260);          /* #dadce0 */
+  --input: oklch(0.89 0.004 260);
+  --ring: oklch(0.55 0.19 259);
+  --on-banner: oklch(1 0 0);
+  --banner-1: oklch(0.55 0.19 259);
+  --banner-2: oklch(0.52 0.13 150);
+  --banner-3: oklch(0.55 0.2 27);
+  --banner-4: oklch(0.5 0.12 200);
+  --banner-5: oklch(0.6 0.14 50);
+  --banner-6: oklch(0.45 0.08 260);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3 { font-family: var(--font-display); }
+  :focus-visible { outline: 2px solid var(--color-ring); outline-offset: 2px; }
+}
+
+@utility shadow-gc {
+  box-shadow: 0 1px 2px 0 oklch(0.3 0.01 260 / 0.3), 0 1px 3px 1px oklch(0.3 0.01 260 / 0.15);
+}
+@utility banner-pattern {
+  background-image: radial-gradient(circle at 85% 30%, oklch(1 0 0 / 0.18) 0 60px, transparent 61px),
+    radial-gradient(circle at 70% 110%, oklch(1 0 0 / 0.12) 0 90px, transparent 91px);
+}
